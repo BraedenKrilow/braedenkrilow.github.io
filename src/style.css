@@ -1,10 +1,10 @@
 /*VARIABLES */
 :root {
-    --color-bg-dark: #120000; /* Fondo muy oscuro, casi negro */
-    --color-text-light: #F0F0F0; /* Blanco apagado para texto general */
-    --color-accent-red: #FFFFFF; /* Blanco brillante para acentos */
-    --color-text-red: #FFFFFF; /* Blanco para textos de fondo */
-    --color-border-dark: #FFFFFF; /* Borde sutil */
+    --color-bg-dark: #000000; /* Fondo negro */
+    --color-text-light: #FFFFFF; /* Texto general */
+    --color-accent-red: #FFFFFF; /* Acentos */
+    --color-text-red: #FFFFFF; /* Texto para fondos */
+    --color-border-dark: #FFFFFF; /* Bordes */
     --font-primary: 'Space Mono', monospace; /* Tipo de letra futurista */
 }
 
@@ -51,6 +51,7 @@ h1, h2, h3 {
 .logo a {
     font-size: 1.5rem;
     color: var(--color-text-red);
+    font-weight: 700;
 }
 
 .navbar ul {
@@ -153,6 +154,11 @@ h1, h2, h3 {
   line-height: 1em;
 }
 
+.ml11 .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .subtitle {
     font-size: 0.9rem;
     margin-bottom: 40px;
@@ -182,8 +188,8 @@ h1, h2, h3 {
 }
 
 .hero-image-container {
-    width: 450px;
-    height: 450px;
+    width: 520px;
+    height: 520px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -192,17 +198,14 @@ h1, h2, h3 {
 }
 
 .cosmic-drift-graphic {
-    /* Simulación del remolino central */
-    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%), url('../img/cosmicdift.png');
-    background-size: cover;
-    background-position: center;
+    background: url('../img/braeden-portrait-edge-fade.png') center / contain no-repeat;
     width: 100%;
     height: 100%;
-    border-radius: 50%;
+    border-radius: 0;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding-bottom: 50px;
+    padding-bottom: 0;
 }
 
 .cosmic-drift-graphic h2 {
@@ -258,53 +261,60 @@ h1, h2, h3 {
 }
 
 
-/* CARRUSEL DE FRASES (HORIZONTAL) */
-.quote-carousel-section {
-    padding: 40px 0;
-    margin-bottom: 20px;
+.floating-creatures {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow: hidden;
+    pointer-events: none;
 }
 
-.quote-carousel-container {
-    height: 400px; 
-    overflow: hidden; 
+.floating-creature {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: clamp(28px, 3vw, 48px);
+    pointer-events: auto;
+    opacity: 0.24;
+    filter: blur(0.4px);
+    transition: opacity 0.2s ease, filter 0.2s ease;
+    will-change: transform;
+}
+
+.creature-sprite {
+    display: block;
     width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.2));
+    transition: filter 0.2s ease, transform 0.2s ease;
 }
 
-.quote-carousel-track {
-    display: flex; 
-    height: 100%;
-    transition: transform 0.8s ease-in-out; 
+.floating-creature:hover,
+.floating-creature:focus-visible {
+    opacity: 1;
+    filter: none;
 }
 
-.quote-slide {
-    min-width: 100%; 
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 0 10%;
-    
-    /* Overlay oscuro para que el texto resalte */
-    background-color: rgba(0, 0, 0, 0.6); 
-    background-blend-mode: multiply; 
+.floating-creature:hover .creature-sprite,
+.floating-creature:focus-visible .creature-sprite {
+    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.55));
+    transform: scale(1.12);
 }
 
-.quote-text {
-    font-size: 2rem;
-    color: var(--color-text-light);
-    margin-bottom: 20px;
-    max-width: 800px;
+.floating-creature:focus-visible {
+    outline: 2px solid var(--color-accent-red);
+    outline-offset: 6px;
 }
 
-.quote-author {
-    font-size: 1.1rem;
-    color: var(--color-accent-red);
-    letter-spacing: 2px;
+@media (prefers-reduced-motion: reduce) {
+    .floating-creature {
+        transition: none;
+    }
+
+    .creature-sprite {
+        transition: none;
+    }
 }
 
 
@@ -327,16 +337,37 @@ h1, h2, h3 {
 
 .article-card {
     padding: 20px;
-    border: 1px solid var(--color-border-dark);
+    border: 1px solid rgb(var(--project-glow));
     background-color: rgba(0, 0, 0, 0.3);
     display: flex; 
     flex-direction: column;
-    transition: all 0.3s ease-in-out; 
+    box-shadow: 0 0 8px rgba(var(--project-glow), 0.3);
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    scroll-margin-top: 40px;
 }
 
-.article-card:hover{
-    border-color: var(--color-text-red);
-    box-shadow: 0 0 10px var(--color-accent-red), 0 0 20px rgba(255, 255, 255, 0.4);
+.project-creature {
+    width: 100%;
+    height: 110px;
+    margin-bottom: 14px;
+    object-fit: contain;
+}
+
+#project-spark { --project-glow: 123, 205, 67; }
+#project-blip { --project-glow: 237, 75, 157; }
+#project-tilt { --project-glow: 245, 142, 59; }
+#project-nix { --project-glow: 134, 84, 216; }
+#project-dot { --project-glow: 245, 211, 51; }
+#project-vec { --project-glow: 232, 81, 85; }
+
+.article-card:hover,
+.article-card.project-highlight {
+    border-color: rgb(var(--project-glow));
+    box-shadow:
+        0 0 0 1px rgb(var(--project-glow)),
+        0 0 12px rgba(var(--project-glow), 0.9),
+        0 0 28px rgba(var(--project-glow), 0.65),
+        0 0 54px rgba(var(--project-glow), 0.35);
 }
 
 .article-title {
@@ -753,13 +784,6 @@ h1, h2, h3 {
         padding-top: 0;
     }
 
-    .quote-slide {
-        padding: 0 5%;
-    }
-    .quote-text {
-        font-size: 1.5rem;
-    }
-
     .articles-container {
         grid-template-columns: 1fr;
     }
@@ -844,6 +868,31 @@ h1, h2, h3 {
 .gallery-hero-section p {
     color: var(--color-text-light);
     opacity: 0.8;
+}
+
+.about-page .gallery-hero-section h1 {
+    text-transform: none;
+}
+
+.about-bio-section {
+    padding: 0 20px 80px;
+}
+
+.about-bio-content {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+.about-bio-content p {
+    margin-bottom: 1.5rem;
+}
+
+.about-bio-content .about-bio-signoff {
+    margin-top: 2rem;
+    margin-bottom: 0;
+    text-align: center;
 }
 
 .bento-gallery-section {
@@ -1525,7 +1574,7 @@ h1, h2, h3 {
     flex-direction: column; 
     padding: 15px;
     border: 1px dashed var(--color-text-red);
-    background-color: rgba(0, 255, 85, 0.05);
+    background-color: rgba(255, 255, 255, 0.05);
     height: auto; 
     min-height: min-content;
 }
@@ -1543,12 +1592,12 @@ h1, h2, h3 {
     justify-content: space-between;
     align-items: center;
     padding: 8px 0;
-    border-bottom: 1px dotted rgba(0, 255, 85, 0.3);
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
     color: var(--color-text-light);
 }
 
 .strip-item:hover {
-    background-color: rgba(0, 255, 85, 0.1);
+    background-color: rgba(255, 255, 255, 0.1);
     color: var(--color-text-red);
 }
 

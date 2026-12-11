@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="img/favicon_io/favicon.ico">
-    <title>Braeden Krilow - Bitácora Estelar</title>
+    <title>Braeden Krilow - About Me</title>
     <link rel="stylesheet" href="src/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="about-page">
     <!-- Fondo estrellas -->
     <div class="starfield"></div> 
     <!-- Header -->
@@ -19,12 +19,12 @@
         </button>
         <nav class="navbar" id="main-navbar">
             <ul>
-                <li><a href="index.html">INICIO</a></li>
-                <li><a href="articulos.html">BITÁCORA ESTELAR</a></li>
-                <li><a href="galeria.html">GALERÍA</a></li>
-                <li><a href="flujodatos.html">FLUJO DE DATOS</a></li>
-                <li><a href="comunidad.html">COMUNIDAD</a></li>
-                <li><a href="manifiesto.html">MANIFIESTO</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="articulos.html">About</a></li>
+                <li><a href="galeria.html">Creations</a></li>
+                <li><a href="flujodatos.html">Experience</a></li>
+                <li><a href="comunidad.html">Research</a></li>
+                <li><a href="manifiesto.html">Contact</a></li>
             </ul>
         </nav>
     </header>
@@ -34,13 +34,29 @@
             <h1 class="ml11">
                 <span class="text-wrapper">
                     <span class="line line1"></span>
-                    <span class="letters">BITÁCORA ESTELAR</span>
+                    <span class="letters">About Me</span>
                 </span>
             </h1>
-            <p>Revisa las Noticias Estelares.</p>
+            <p>Braeden Krilow</p>
         </section>
 
-        <section class="articles-grid-section">
+        <section class="about-bio-section">
+            <div class="about-bio-content">
+                <p>I'm a Computer Engineering student at Simon Fraser University with a broad interest in technology, engineering, and the world around me.</p>
+
+                <p>I'm particularly interested in the process of turning ideas into practical things that solve real problems. I've been drawn to areas such as defence technology, public safety, and equipment or systems that support first responders and emergency services. I'd like to eventually put my engineering skills towards work that serves a greater purpose and makes a tangible difference in people's lives.</p>
+
+                <p>I'm still exploring the many areas of engineering and technology that interest me. Rather than settling on one particular specialization too early, I'm focused on developing strong foundational skills, learning how to build things, and taking on challenging projects that expose me to new ideas.</p>
+
+                <p>Outside of engineering, I have a particular interest in Canadian politics and enjoy following the ideas, debates, and decisions that shape our country's future.</p>
+
+                <p>I believe that attitude can make an enormous difference in what a person accomplishes. I'm someone who enjoys taking on responsibility, striving to improve, and pushing myself towards greater challenges. I'm also constantly striving to become a more encouraging and conscientious individual, both in how I approach my work and how I treat others. I believe in fighting for the things you're passionate about, whatever they may be, and having the conviction to pursue them with purpose.</p>
+
+                <p class="about-bio-signoff"><strong>Aim up and do it together.</strong></p>
+            </div>
+        </section>
+
+        <section class="articles-grid-section" hidden>
             <div class="articles-grid-container">
         
                 <a href="#" class="article-item featured-main" data-category="Destacado">
@@ -183,6 +199,27 @@
         </div>
         <p class="footer-copy">&copy; 3305 Braeden Krilow. Todos los derechos reservados.</p>
     </footer>
+
+    <nav class="floating-creatures" aria-label="Creation shortcuts">
+        <a class="floating-creature" href="index.html#project-spark" aria-label="Spark: go to Mysteries of Dark Matter">
+            <img class="creature-sprite" src="img/creatures/spark.png" alt="">
+        </a>
+        <a class="floating-creature" href="index.html#project-blip" aria-label="Blip: go to Extraterrestrial Artifacts">
+            <img class="creature-sprite" src="img/creatures/blip.png" alt="">
+        </a>
+        <a class="floating-creature" href="index.html#project-tilt" aria-label="Tilt: go to Nebula Nomads">
+            <img class="creature-sprite" src="img/creatures/tilt.png" alt="">
+        </a>
+        <a class="floating-creature" href="index.html#project-nix" aria-label="Nix: go to The Void is a Code">
+            <img class="creature-sprite" src="img/creatures/nix.png" alt="">
+        </a>
+        <a class="floating-creature" href="index.html#project-dot" aria-label="Dot: go to the Fall of the Federation">
+            <img class="creature-sprite" src="img/creatures/dot.png" alt="">
+        </a>
+        <a class="floating-creature" href="index.html#project-vec" aria-label="Vec: go to the New Horizon">
+            <img class="creature-sprite" src="img/creatures/vec.png" alt="">
+        </a>
+    </nav>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
     <script src="src/script.js"></script>

@@ -36,39 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(slide, 4000); 
 });
 
-const quoteTrack = document.getElementById('quote-carousel-track');
-if (quoteTrack) {
-    const quoteSlides = Array.from(quoteTrack.children);
-    const totalSlides = quoteSlides.length;
-    let currentQuoteIndex = 0;
-
-    quoteSlides.forEach(slide => {
-        quoteTrack.appendChild(slide.cloneNode(true));
-    });
-
-    /**
-     * Desplaza el carrusel de citas horizontalmente.
-     */
-    function slideQuotes() {
-      currentQuoteIndex++;
-      const translateX = -currentQuoteIndex * 100; 
-      quoteTrack.style.transform = `translateX(${translateX}%)`;
-
-      // Lógica de reseteo para simular el bucle infinito
-      if (currentQuoteIndex >= totalSlides) {
-          setTimeout(() => {
-              quoteTrack.style.transition = 'none';
-              quoteTrack.style.transform = 'translateX(0)';
-              currentQuoteIndex = 0;
-              quoteTrack.offsetWidth; 
-              quoteTrack.style.transition = 'transform 0.8s ease-in-out';
-          }, 800); // 800ms 
-      }
-    }
-  //cambia cada 5 segundos
-  setInterval(slideQuotes, 5000); 
-}
-
 /***Lógica para el Menú Hamburger***/
 const menuToggle = document.getElementById('menu-toggle');
 const mainNavbar = document.getElementById('main-navbar');
@@ -96,7 +63,7 @@ function generateStarShadows(count, blur = 0) {
     for (let i = 0; i < count; i++) {
         const x = Math.floor(Math.random() * window.innerWidth * 2); // más allá del viewport
         const y = Math.floor(Math.random() * window.innerHeight * 2);
-        shadows.push(`${x}px ${y}px #FFF`);
+        shadows.push(`${x}px ${y}px #FFFFFF`);
     }
     return shadows.join(', ');
 }
@@ -158,3 +125,146 @@ function applyStarfieldCSS(smallCount = 30, mediumCount = 20, largeCount = 10) {
 }
 
 applyStarfieldCSS(70, 50, 35); //ajustar los números aquí
+
+function initializeFloatingCreatures() {
+    const stage = document.querySelector('.floating-creatures');
+    if (!stage) return;
+
+    const links = Array.from(stage.querySelectorAll('.floating-creature'));
+    const startPoints = [
+        [0.06, 0.18], [0.82, 0.12], [0.42, 0.37],
+        [0.68, 0.55], [0.14, 0.76], [0.86, 0.82]
+    ];
+    const velocities = [
+        [82, 61], [-73, 68], [91, -58],
+        [-78, -63], [64, 75], [-69, 56]
+    ];
+    const states = links.map((node, index) => {
+        const width = node.offsetWidth;
+        const height = node.offsetHeight;
+        const maxX = Math.max(0, stage.clientWidth - width);
+        const maxY = Math.max(0, stage.clientHeight - height);
+
+        return {
+            node,
+            width,
+            height,
+            x: startPoints[index][0] * maxX,
+            y: startPoints[index][1] * maxY,
+            velocityX: velocities[index][0],
+            velocityY: velocities[index][1],
+            pointerInside: false,
+            pointerDown: false,
+            focused: false
+        };
+    });
+
+    states.forEach(state => {
+        state.node.addEventListener('pointerenter', () => {
+            state.pointerInside = true;
+        });
+        state.node.addEventListener('pointerleave', () => {
+            state.pointerInside = false;
+        });
+        state.node.addEventListener('pointerdown', () => {
+            state.pointerDown = true;
+        });
+        state.node.addEventListener('pointerup', () => {
+            state.pointerDown = false;
+        });
+        state.node.addEventListener('pointercancel', () => {
+            state.pointerDown = false;
+        });
+        state.node.addEventListener('focus', () => {
+            state.focused = true;
+        });
+        state.node.addEventListener('blur', () => {
+            state.focused = false;
+        });
+    });
+
+    function render(state) {
+        state.node.style.transform = `translate3d(${state.x}px, ${state.y}px, 0)`;
+    }
+
+    states.forEach(render);
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let previousFrame = 0;
+    function animate(timestamp) {
+        const elapsed = previousFrame
+            ? Math.min((timestamp - previousFrame) / 1000, 0.05)
+            : 0;
+        previousFrame = timestamp;
+
+        states.forEach(state => {
+            if (state.pointerInside || state.pointerDown || state.focused) return;
+
+            const maxX = Math.max(0, stage.clientWidth - state.width);
+            const maxY = Math.max(0, stage.clientHeight - state.height);
+            state.x += state.velocityX * elapsed;
+            state.y += state.velocityY * elapsed;
+
+            if (state.x <= 0 || state.x >= maxX) {
+                state.x = Math.min(maxX, Math.max(0, state.x));
+                state.velocityX *= -1;
+            }
+            if (state.y <= 0 || state.y >= maxY) {
+                state.y = Math.min(maxY, Math.max(0, state.y));
+                state.velocityY *= -1;
+            }
+
+            render(state);
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', () => {
+        states.forEach(state => {
+            state.width = state.node.offsetWidth;
+            state.height = state.node.offsetHeight;
+            state.x = Math.min(state.x, Math.max(0, stage.clientWidth - state.width));
+            state.y = Math.min(state.y, Math.max(0, stage.clientHeight - state.height));
+            render(state);
+        });
+    });
+
+    requestAnimationFrame(animate);
+}
+
+if (document.readyState === 'complete') {
+    initializeFloatingCreatures();
+} else {
+    window.addEventListener('load', initializeFloatingCreatures, { once: true });
+}
+
+const creatureNavigation = document.querySelector('.floating-creatures');
+if (creatureNavigation) {
+    let highlightTimeout;
+    let highlightedProject;
+
+    creatureNavigation.addEventListener('click', event => {
+        const link = event.target.closest('.floating-creature');
+        if (!link) return;
+
+        const targetId = link.getAttribute('href');
+        const project = targetId && targetId.charAt(0) === '#'
+            ? document.getElementById(targetId.slice(1))
+            : null;
+        if (!project || !project.classList.contains('article-card')) return;
+
+        window.clearTimeout(highlightTimeout);
+        if (highlightedProject) highlightedProject.classList.remove('project-highlight');
+        project.classList.remove('project-highlight');
+        void project.offsetWidth;
+        project.classList.add('project-highlight');
+        highlightedProject = project;
+
+        highlightTimeout = window.setTimeout(() => {
+            project.classList.remove('project-highlight');
+            highlightedProject = null;
+        }, 1000);
+    });
+}
